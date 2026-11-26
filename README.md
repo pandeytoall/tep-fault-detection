@@ -97,4 +97,4 @@ Notes:
 
 ## License
 
-License: to be added
+MIT, see [LICENSE](LICENSE). The data is not included: it is downloaded from Harvard Dataverse under its own terms (Rieth et al. 2017).
