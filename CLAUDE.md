@@ -1,7 +1,7 @@
 # TEP fault detection: orchestrator setup
 
 ## Who and why
-Rahul builds industrial AI for process plants (metals and alumina) in his day job. This side project learns the main fault-detection models hands-on, on the public Tennessee Eastman data only, and feeds a LinkedIn post series.
+This side project learns the main fault-detection models hands-on, on the public Tennessee Eastman data only, and feeds a LinkedIn post series.
 - **Public data only.** Never use, ask for or guess employer or client data, company names, plant names, tag names or screenshots. This repo is public on GitHub.
 - **Private material lives in `private/` (git-ignored):** `NOTES.md` (goals, tracks A-D, open questions), `PLAN.md` (model list, build steps, post series, backlog), `linkedin/` (post analysis, scrapers, raw feeds) and `posts/` (drafts). Read them when planning scope or drafting posts; quote nothing from them into tracked files.
 - **Posts:** only what we build, how it works and the science behind it; no companies, vendors, industry news or opinion. The `editor` drafts; Rahul approves; publish only after a fresh "yes" for that post.

@@ -23,7 +23,7 @@ Laptop limit (tep-data): CPU-only, 7.7 GB RAM, peak script RAM under about 5 GB.
 | 13 | GC10-DET (Lv et al., Sensors 2020) | GitHub lvxiaoming2019 ; DOI 10.57702/igfr8zeq (TIB copy) | UNVERIFIED | 3,570 grey images, 10 classes | Images | Yes | Defect detection | No licence found. |
 | 14 | X-SDD | IEEE DataPort DOI 10.21227/k1wr-rc37 | UNVERIFIED (Roboflow mirror says CC BY 4.0, auto-derived) | 1,360 images, 7 classes | Images | Yes | Defect classification | Small; host licence unclear. |
 
-Not found as public data: blast furnace beyond #1, BOF/EAF heat-level data, ladle furnace, continuous casting breakout, hot strip mill process data, pelletising process data, alumina refinery or Bayer, aluminium smelting pot data, foundry process data. Papers using plant data (Tata Steel 28,000 heats, SSAB converter vibration, an IEEE Access 2026 EAF paper with 120 MVA furnace data) do not show a data release. The IEEE DataPort blast-furnace entry (DOI 10.21227/a8wq-cb10) is UNVERIFIED and IEEE DataPort data is often login-gated.
+Not found as public data: blast furnace beyond #1, BOF/EAF heat-level data, ladle furnace, continuous casting breakout, hot strip mill process data, pelletising process data, refinery or smelting data, foundry process data. Papers using plant data (Tata Steel 28,000 heats, SSAB converter vibration, an IEEE Access 2026 EAF paper with 120 MVA furnace data) do not show a data release. The IEEE DataPort blast-furnace entry (DOI 10.21227/a8wq-cb10) is UNVERIFIED and IEEE DataPort data is often login-gated.
 
 ## B. Bearing / vibration, public sources (ranked separately)
 
@@ -58,7 +58,7 @@ If vibration is allowed in this ranking, IMS bearings would rank 2nd for (a).
 5. Sinter productivity (#4): sinter engineers would care, small data.
 
 ## D. Gaps
-- No public alumina refinery, Bayer, or smelting-pot time series found (searched; only cost/econometric data).
+- No public refinery or smelting time series found (searched; only cost/econometric data).
 - No heat-level BOF/EAF/ladle data, no continuous casting breakout data, no hot strip mill process time series.
 - No public steel-plant dataset has TEP-style fault labels; the blast-furnace labelled set is the only candidate.
 - Image sets exist but need GPU for serious work or sit behind login/rules.
