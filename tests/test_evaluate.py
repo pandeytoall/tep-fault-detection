@@ -298,3 +298,10 @@ def test_write_scorecard_creates_parent_folder_and_leaves_overall_fault_empty(tm
     assert text[0] == ",".join(evaluate.COLUMNS)
     assert any(",1%,0.5,,mean_fdr," in line for line in text)  # empty fault field on overall rows
     assert any(",far,0.0,4," in line for line in text)        # run counts are written as integers
+
+
+def test_detection_samples_gives_the_third_alarm_of_each_faulty_run_and_nan_when_never():
+    def fn(f, r, s):
+        return ((s > ONSET + 4) & (s < ONSET + 8)).astype(float) if r == 1 else np.zeros(len(s))
+    got = evaluate.detection_samples(_runs((1,), (1, 2), fn), LIMIT, ONSET)
+    assert got.loc[(1, 1)] == ONSET + 7 and np.isnan(got.loc[(1, 2)])

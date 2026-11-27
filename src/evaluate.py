@@ -62,13 +62,21 @@ def _first_sustained(frame, limit, after, skip, faulty):
     return first.reindex(runs)
 
 
+def detection_samples(frame, limit, onset, skip=0):
+    """Per faulty run: sample of the third alarm of its first 3-in-a-row after onset (NaN = never detected).
+
+    Series indexed by (faultNumber, simulationRun); the detection delay is built from it.
+    """
+    return _first_sustained(frame, limit, onset, skip, faulty=True)
+
+
 def detection_delay(frame, limit, onset, skip=0):
     """Per fault: median delay in minutes over detected runs, share of runs never detected, run count.
 
     Delay = (sample of the third alarm of the first 3-in-a-row with all samples > onset - onset) x 3 minutes.
     DataFrame indexed by fault with columns delay_median_min, never_detected_share, n_runs.
     """
-    third = _first_sustained(frame, limit, onset, skip, faulty=True)
+    third = detection_samples(frame, limit, onset, skip)
     minutes = (third - onset) * MINUTES_PER_SAMPLE
     by_fault = minutes.groupby(level=0)
     return pd.DataFrame({
