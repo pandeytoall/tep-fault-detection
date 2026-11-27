@@ -30,6 +30,7 @@ DRAW_FRAMES = 55  # frames the line takes to draw
 FAULT1_START, FAULT3_START = 45, 135
 SCENE_STARTS = (0, 40, 130, 230, 275)  # first frame of scenes 1-5
 MAX_DOTS_FAULT1 = 40
+CHART_TITLE_LINES = 2  # title lines reserved above the chart panel
 
 BG, PANEL, BORDER = "#D9DCDF", "#E9EBED", "#A7ADB4"
 TEXT, MUTED, LINE = "#1F2328", "#4A5058", "#3D4651"
@@ -282,7 +283,7 @@ def render_frame(state, fonts, scale=SCALE, supersample=SUPERSAMPLE):
         for ln in _pre_line(state.chart_text):
             c.text(pad, y + (h2_lh - a30 - d30) / 2 + a30, ln, "sans", 30, TEXT, bold=True)
             y += h2_lh
-        y += 14
+        y = body_top + CHART_TITLE_LINES * h2_lh + 14  # reserved: the panel does not move when line 2 appears
 
         # panel
         a12, d12 = c.metrics("mono", 12)

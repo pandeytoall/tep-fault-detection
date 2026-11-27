@@ -120,3 +120,19 @@ def test_rendered_frame_has_the_target_size_and_no_text_right_of_the_footer_name
     # and the name is there on the left
     left = np.asarray(img.crop((72, y0, 400, y1)))
     assert (left != np.array([0xD9, 0xDC, 0xDF])).any()
+
+
+def test_chart_panel_top_is_the_same_on_every_frame_of_each_chart_scene(states):
+    fonts = av.load_fonts()
+    panel = np.array([0xE9, 0xEB, 0xED])
+    tops = {2: set(), 3: set()}
+    seen = set()
+    for s in states:
+        if not s.is_chart or s in seen:
+            continue
+        seen.add(s)
+        col = np.asarray(av.render_frame(s, fonts, supersample=1))[:, 700]  # right of nothing but title glyph blends
+        tops[s.scene].add(int(np.argmax((col == panel).all(axis=1))))
+    assert all(len(v) == 1 for v in tops.values()), tops
+    assert tops[2] == tops[3]
+    print("panel top y (px):", tops)
