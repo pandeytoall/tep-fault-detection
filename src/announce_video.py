@@ -122,20 +122,20 @@ def frame_state(t, traces):
     if scene == 2:
         pts, dots = _draw_line(traces.f1, t, FAULT1_START, traces.limit, 1)
         fired = len(pts) > traces.alarm1
-        return FrameState(**base, pts=pts, dots=dots, clock="FAULT 1", chart_label="Fault 1 · alarm signal",
+        return FrameState(**base, pts=pts, dots=dots, clock="FAULT 1", chart_label="Fault 1 · caught",
                           chart_text="A fault starts.\nThe alarm goes off in 15 minutes." if fired else "A fault starts.",
                           badge="ALARM" if fired else "NORMAL", badge_bg=ALARM if fired else NORMAL,
                           chart_note="Typical: half of 500 test runs alarm within 15 minutes." if fired else "")
     if scene == 3:
         pts, dots = _draw_line(traces.f3, t, FAULT3_START, traces.limit, 3)
         done = len(pts) >= len(traces.f3)
-        return FrameState(**base, pts=pts, dots=dots, clock="FAULT 3", chart_label="Fault 3 · alarm signal",
+        return FrameState(**base, pts=pts, dots=dots, clock="FAULT 3", chart_label="Fault 3 · one of the 3 hidden faults",
                           chart_text="Another fault starts.\nThe alarm stays quiet." if done else "Another fault starts.",
                           badge="NORMAL", badge_bg=NORMAL,
                           chart_note="The few dots are the normal 1-in-100 false alarms, nothing more." if done else "")
     if scene == 4:
-        return FrameState(**base, big_text="3 out of 20 faults.\nNothing I built\ncould see them.",
-                          big_sub="5 different methods. Same result.")
+        return FrameState(**base, big_text="3 of the 20 faults\nstayed hidden.\nAll 5 methods\nmissed them.",
+                          big_sub="Fault 3, which you just saw, is one of them.")
     return FrameState(**base, big_text="Here is why ↓", big_sub="Code and full report: link in the comments.")
 
 

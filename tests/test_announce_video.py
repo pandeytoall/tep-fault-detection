@@ -44,11 +44,12 @@ def test_scene_text_at_the_boundaries(states):
     assert states[39].big_text == "I tested 5 ways\nto catch faults\nin a chemical plant."
     assert states[39].big_sub == "Same rule for all of them:\nonly 1 false alarm in 100 normal readings."
     assert states[40].chart_text == "A fault starts." and states[40].clock == "FAULT 1"
-    assert states[129].chart_label == "Fault 1 · alarm signal"
+    assert states[129].chart_label == "Fault 1 · caught"
     assert states[130].chart_text == "Another fault starts." and states[130].clock == "FAULT 3"
+    assert states[130].chart_label == "Fault 3 · one of the 3 hidden faults"
     assert states[229].chart_text == "Another fault starts.\nThe alarm stays quiet."
-    assert states[230].big_text == "3 out of 20 faults.\nNothing I built\ncould see them."
-    assert states[230].big_sub == "5 different methods. Same result."
+    assert states[230].big_text == "3 of the 20 faults\nstayed hidden.\nAll 5 methods\nmissed them."
+    assert states[230].big_sub == "Fault 3, which you just saw, is one of them."
     assert states[275].big_text == "Here is why ↓"
     assert states[275].big_sub == "Code and full report: link in the comments."
 
@@ -136,3 +137,21 @@ def test_chart_panel_top_is_the_same_on_every_frame_of_each_chart_scene(states):
     assert all(len(v) == 1 for v in tops.values()), tops
     assert tops[2] == tops[3]
     print("panel top y (px):", tops)
+
+
+def test_every_text_line_fits_inside_the_frame(states):
+    fonts = av.load_fonts()
+    draw = av.ImageDraw.Draw(av.Image.new("RGB", (1, 1)))
+    width = av.BOARD_W - 36  # text starts at the 36-unit left margin and must end inside the frame
+
+    def w(s, family, size, bold):
+        return draw.textlength(s, font=fonts.get(family, size, bold, px_per_unit=1))
+
+    for s in states:
+        for line in s.big_text.splitlines():
+            assert w(line, "sans", 42, True) <= width, line
+        for line in s.big_sub.splitlines():
+            assert w(line, "sans", 16, False) <= width, line
+        for line in s.chart_text.splitlines():
+            assert w(line, "sans", 30, True) <= width, line
+        assert w(s.chart_label, "mono", 12, False) <= 438 - 80, s.chart_label  # leaves room for the badge
